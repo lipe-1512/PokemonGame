@@ -1,0 +1,4 @@
+OK: 40 sementes, dois jogadores, mao, premios e compra.
+OK: compra, ativo, energia, evolucao, ataque, nocaute, premio e vitoria.
+OK: banco, pocao, nocaute com reposicao e promocao com energia.
+OK: baralho vazio causa derrota na proxima tentativa de compra.

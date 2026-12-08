@@ -1,0 +1,211 @@
+IMPLEMENTATION Arena_i
+REFINES Arena
+DEFINITIONS "Arena.def"
+INITIALISATION
+    fase := preparacao;
+    turno := um;
+    vencedor := um;
+    energia_usada := FALSE;
+    zona := (0..39) * {compra};
+    ordem := (0..39) * {0};
+    dano := (0..39) * {0};
+    energia := (0..39) * {0};
+    relogio := 20;
+    carta := (0..39) * {agua};
+    carta(0) := squirtle;
+    carta(1) := agua;
+    carta(2) := agua;
+    carta(3) := wartotle;
+    carta(4) := agua;
+    carta(5) := squirtle;
+    carta(6) := agua;
+    carta(7) := agua;
+    carta(8) := wartotle;
+    carta(9) := agua;
+    carta(10) := squirtle;
+    carta(11) := agua;
+    carta(12) := agua;
+    carta(13) := blastoise;
+    carta(14) := agua;
+    carta(15) := squirtle;
+    carta(16) := agua;
+    carta(17) := agua;
+    carta(18) := pocao;
+    carta(19) := agua;
+    carta(20) := elekid;
+    carta(21) := raio;
+    carta(22) := raio;
+    carta(23) := electabuzz;
+    carta(24) := raio;
+    carta(25) := elekid;
+    carta(26) := raio;
+    carta(27) := raio;
+    carta(28) := electabuzz;
+    carta(29) := raio;
+    carta(30) := elekid;
+    carta(31) := raio;
+    carta(32) := raio;
+    carta(33) := electivire;
+    carta(34) := raio;
+    carta(35) := elekid;
+    carta(36) := raio;
+    carta(37) := raio;
+    carta(38) := pocao;
+    carta(39) := raio
+OPERATIONS
+    iniciar(semente) =
+    BEGIN
+        VAR ii, posicao IN
+            ii := 0; posicao := 0;
+            WHILE ii < 40 DO
+                posicao := POS(ii,semente); ordem(ii) := posicao;
+                IF posicao <= 5 THEN zona(ii) := mao
+                ELSIF posicao <= 11 THEN zona(ii) := premio
+                ELSE zona(ii) := compra END;
+                ii := ii + 1
+            INVARIANT ii : 0..40 & ordem : 0..39 --> 0..1000 & zona : 0..39 --> ZONA &
+                !(kk).(kk : 0..(ii-1) => ordem(kk) = POS(kk,semente) &
+                    (POS(kk,semente)<=5 => zona(kk)=mao) &
+                    (POS(kk,semente)>5 & POS(kk,semente)<=11 => zona(kk)=premio) &
+                    (POS(kk,semente)>11 => zona(kk)=compra))
+            VARIANT 40-ii
+            END
+        END;
+        fase := comprar
+    END;
+
+    comprar_carta(ii) =
+    BEGIN
+        zona(ii) := mao ;
+        ordem(ii) := relogio + 1 ;
+        relogio := relogio + 1 ;
+        fase := principal
+    END;
+
+    compra_impossivel =
+    BEGIN
+        IF turno = um THEN vencedor := dois ELSE vencedor := um END ;
+        fase := encerrada
+    END;
+
+    definir_ativo(ii) =
+    BEGIN
+        zona(ii) := ativo ;
+        ordem(ii) := relogio + 1 ;
+        relogio := relogio + 1
+    END;
+
+    baixar_no_banco(ii) =
+    BEGIN
+        zona(ii) := banco ;
+        ordem(ii) := relogio + 1 ;
+        relogio := relogio + 1
+    END;
+
+    ligar_energia(ii,alvo) =
+    BEGIN
+        zona(ii) := consumida ;
+        energia(alvo) := energia(alvo)+1 ;
+        energia_usada := TRUE
+    END;
+
+    usar_pocao(ii,alvo) =
+    BEGIN
+        zona(ii) := consumida ;
+        dano(alvo) := 0
+    END;
+
+    evoluir(ii,alvo) =
+    BEGIN
+        VAR antiga IN
+            antiga := carta(alvo);
+            carta(alvo) := carta(ii);
+            carta(ii) := antiga
+        END;
+        zona(ii) := descarte;
+        ordem(ii) := relogio + 1;
+        relogio := relogio + 1
+    END;
+
+    atacar(ii,alvo) =
+    BEGIN
+        VAR atacante, valor IN
+            atacante := carta(ii);
+            CASE atacante OF
+                EITHER squirtle THEN valor := 30
+                OR wartotle THEN valor := 50
+                OR elekid THEN valor := 40
+                OR electabuzz THEN valor := 80
+                OR blastoise, electivire THEN valor := 150
+                ELSE valor := 0
+            END END;
+            dano(alvo) := dano(alvo)+valor
+        END;
+        fase := batalha
+    END;
+
+    passar_turno(ii) =
+    BEGIN
+        IF turno=um THEN turno := dois ELSE turno := um END ;
+        energia_usada := FALSE ;
+        fase := comprar
+    END;
+
+    resolver_nocaute(alvo,premiada,oponente) =
+    BEGIN
+        VAR kk, fim, localizacao IN
+            fim := TRUE;
+            kk := 0; localizacao := compra;
+            WHILE kk < 40 DO
+                localizacao := zona(kk); IF DONO(kk,turno) & localizacao=premio & kk/=premiada THEN fim := FALSE END;
+                kk := kk+1
+            INVARIANT kk:0..40 & fim:BOOL & (fim=TRUE <=> !(nn).(nn:0..(kk-1) & PRESENTE(nn,turno,premio) => nn=premiada))
+            VARIANT 40-kk END;
+            IF fim=FALSE THEN
+                fim := TRUE;
+                kk := 0; localizacao := compra;
+                WHILE kk < 40 DO
+                    localizacao := zona(kk); IF DONO(kk,oponente) & localizacao=banco THEN fim := FALSE END;
+                    kk := kk+1
+                INVARIANT kk:0..40 & fim:BOOL & (fim=TRUE <=> !(nn).(nn:0..(kk-1) & DONO(nn,oponente) => zona(nn)/=banco))
+                VARIANT 40-kk END
+            END;
+            IF fim=TRUE THEN vencedor := turno; fase := encerrada
+            ELSE turno := oponente; fase := reposicao END
+        END;
+        zona(alvo) := descarte;
+        zona(premiada) := mao;
+        ordem(alvo) := relogio+1;
+        ordem(premiada) := relogio+2;
+        relogio := relogio+2;
+        dano(alvo) := 0;
+        energia(alvo) := 0;
+        energia_usada := FALSE
+    END;
+
+    promover(ii) =
+    BEGIN
+        zona(ii) := ativo ;
+        IF fase=reposicao THEN fase := comprar END
+    END;
+
+    vv <-- consultar_vencedor =
+    BEGIN
+        vv := vencedor
+    END;
+
+    cc,zz,pos,dd,ee <-- consultar_carta(ii) =
+    BEGIN
+        cc := carta(ii) ;
+        zz := zona(ii) ;
+        pos := ordem(ii) ;
+        dd := dano(ii) ;
+        ee := energia(ii)
+    END;
+
+    ff,jj <-- consultar_turno =
+    BEGIN
+        ff := fase ;
+        jj := turno
+    END
+END

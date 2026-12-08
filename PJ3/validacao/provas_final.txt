@@ -1,0 +1,140 @@
+Beginning interpretation ...
+
+Proving Arena
+
+  Proof pass 0, still 191 unproved PO
+
+    clause Initialisation 
+	++++-+
+    clause Operation_iniciar 
+	--
+    clause Operation_comprar_carta 
+	+++
+    clause Operation_definir_ativo 
+	+++
+    clause Operation_baixar_no_banco 
+	+++
+    clause Operation_ligar_energia 
+	++
+    clause Operation_usar_pocao 
+	++
+    clause Operation_evoluir 
+	++++
+    clause Operation_atacar 
+	-
+    clause Operation_resolver_nocaute 
+	--+++--+++
+    clause Operation_promover 
+	++
+    clause WellDefinedness_iniciar 
+	-++compiler memory short
+reallocating 105000 int, waiting for system reply...
+memory obtained, we continue.
++--+++-
+    clause WellDefinednessPrecondition_comprar_carta 
+	+++++++
+    clause WellDefinednessPrecondition_compra_impossivel 
+	++-
+    clause WellDefinednessPrecondition_definir_ativo 
+	++++++++
+    clause WellDefinednessPrecondition_baixar_no_banco 
+	++++++++-
+    clause WellDefinednessPrecondition_ligar_energia 
+	++++++++++++
+    clause WellDefinedness_ligar_energia 
+	++
+    clause WellDefinednessPrecondition_usar_pocao 
+	++++++++++
+    clause WellDefinednessPrecondition_evoluir 
+	++++++++++++++++++++++
+    clause WellDefinedness_evoluir 
+	+++
+    clause WellDefinednessPrecondition_atacar 
+	++++++++--++++--
+    clause WellDefinedness_atacar 
+	++++--
+    clause WellDefinednessPrecondition_passar_turno 
+	++++++++--
+    clause WellDefinednessPrecondition_resolver_nocaute 
+	++++++--+++++++
+    clause WellDefinedness_resolver_nocaute 
+	++-++-
+    clause WellDefinednessPrecondition_promover 
+	++++
+    clause WellDefinedness_consultar_carta 
+	++++++++++
+
+End of Proof
+  Initialisation 	Proved 5 	Unproved 1
+  Operation_atacar 	Proved 0 	Unproved 1
+  Operation_baixar_no_banco 	Proved 3 	Unproved 0
+  Operation_comprar_carta 	Proved 3 	Unproved 0
+  Operation_definir_ativo 	Proved 3 	Unproved 0
+  Operation_evoluir 	Proved 4 	Unproved 0
+  Operation_iniciar 	Proved 0 	Unproved 2
+  Operation_ligar_energia 	Proved 2 	Unproved 0
+  Operation_promover 	Proved 2 	Unproved 0
+  Operation_resolver_nocaute 	Proved 6 	Unproved 4
+  Operation_usar_pocao 	Proved 2 	Unproved 0
+  WellDefinednessPrecondition_atacar 	Proved 12 	Unproved 4
+  WellDefinednessPrecondition_baixar_no_banco 	Proved 8 	Unproved 1
+  WellDefinednessPrecondition_compra_impossivel 	Proved 2 	Unproved 1
+  WellDefinednessPrecondition_comprar_carta 	Proved 7 	Unproved 0
+  WellDefinednessPrecondition_definir_ativo 	Proved 8 	Unproved 0
+  WellDefinednessPrecondition_evoluir 	Proved 22 	Unproved 0
+  WellDefinednessPrecondition_ligar_energia 	Proved 12 	Unproved 0
+  WellDefinednessPrecondition_passar_turno 	Proved 8 	Unproved 2
+  WellDefinednessPrecondition_promover 	Proved 4 	Unproved 0
+  WellDefinednessPrecondition_resolver_nocaute 	Proved 13 	Unproved 2
+  WellDefinednessPrecondition_usar_pocao 	Proved 10 	Unproved 0
+  WellDefinedness_atacar 	Proved 4 	Unproved 2
+  WellDefinedness_consultar_carta 	Proved 10 	Unproved 0
+  WellDefinedness_evoluir 	Proved 3 	Unproved 0
+  WellDefinedness_iniciar 	Proved 6 	Unproved 4
+  WellDefinedness_ligar_energia 	Proved 2 	Unproved 0
+  WellDefinedness_resolver_nocaute 	Proved 4 	Unproved 2
+TOTAL for Arena 	Proved 165 	Unproved 26
+
+
+Proving Arena_i
+
+  Proof pass 0, still 161 unproved PO
+
+    clause Initialisation 
+	-
+    clause Operation_iniciar 
+	++++++-+----+++----+-+----++++--
+    clause Operation_evoluir 
+	-
+    clause Operation_atacar 
+	++++--
+    clause Operation_resolver_nocaute 
+	+++-+-++++++-+-+++---------------------+++++++
+    clause WellDefinedness_iniciar 
+	++-+++--+++-++-+++--+++-++-+++-++-+++-
+    clause WellDefinedness_ligar_energia 
+	++
+    clause WellDefinedness_evoluir 
+	+++
+    clause WellDefinedness_atacar 
+	++++++++++++++
+    clause WellDefinedness_resolver_nocaute 
+	++++++++
+    clause WellDefinedness_consultar_carta 
+	++++++++++
+
+End of Proof
+  Initialisation 	Proved 0 	Unproved 1
+  Operation_atacar 	Proved 4 	Unproved 2
+  Operation_evoluir 	Proved 0 	Unproved 1
+  Operation_iniciar 	Proved 16 	Unproved 16
+  Operation_resolver_nocaute 	Proved 21 	Unproved 25
+  WellDefinedness_atacar 	Proved 14 	Unproved 0
+  WellDefinedness_consultar_carta 	Proved 10 	Unproved 0
+  WellDefinedness_evoluir 	Proved 3 	Unproved 0
+  WellDefinedness_iniciar 	Proved 26 	Unproved 12
+  WellDefinedness_ligar_energia 	Proved 2 	Unproved 0
+  WellDefinedness_resolver_nocaute 	Proved 8 	Unproved 0
+TOTAL for Arena_i 	Proved 104 	Unproved 57
+
+End of interpretation (4 lines)

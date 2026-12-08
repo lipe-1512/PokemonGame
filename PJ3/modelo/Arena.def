@@ -1,0 +1,14 @@
+DEFINITIONS
+    DONO(ii,jj) == ((jj = um & ii < 20) or (jj = dois & ii >= 20));
+    PRESENTE(ii,jj,zz) == (DONO(ii,jj) & zona(ii) = zz);
+    PRIMEIRA(ii,jj,zz) == (PRESENTE(ii,jj,zz) & !(kk).(kk : 0..39 & PRESENTE(kk,jj,zz) => ordem(ii) <= ordem(kk)));
+    SEM_ATIVO(jj) == (!(kk).(kk : 0..39 & DONO(kk,jj) => zona(kk) /= ativo));
+    BASICA(ii) == (carta(ii) = squirtle or carta(ii) = elekid);
+    ENERGIA(ii) == (carta(ii) = agua or carta(ii) = raio);
+    EVOLUCAO(ii,nn) == ((carta(ii) = squirtle & carta(nn) = wartotle) or (carta(ii) = wartotle & carta(nn) = blastoise) or (carta(ii) = elekid & carta(nn) = electabuzz) or (carta(ii) = electabuzz & carta(nn) = electivire));
+    QUANTIDADE(jj,zz) == (card({kk | kk : 0..39 & PRESENTE(kk,jj,zz)}));
+    HP == ({squirtle |-> 60, wartotle |-> 100, blastoise |-> 150, elekid |-> 70, electabuzz |-> 110, electivire |-> 160, agua |-> 0, raio |-> 0, pocao |-> 0});
+    FORCA == ({squirtle |-> 30, wartotle |-> 50, blastoise |-> 150, elekid |-> 40, electabuzz |-> 80, electivire |-> 150, agua |-> 0, raio |-> 0, pocao |-> 0});
+    CUSTO == ({squirtle |-> 1, wartotle |-> 2, blastoise |-> 2, elekid |-> 1, electabuzz |-> 2, electivire |-> 2, agua |-> 0, raio |-> 0, pocao |-> 0});
+    CATALOGO == ({0 |-> squirtle, 1 |-> agua, 2 |-> agua, 3 |-> wartotle, 4 |-> agua, 5 |-> squirtle, 6 |-> agua, 7 |-> agua, 8 |-> wartotle, 9 |-> agua, 10 |-> squirtle, 11 |-> agua, 12 |-> agua, 13 |-> blastoise, 14 |-> agua, 15 |-> squirtle, 16 |-> agua, 17 |-> agua, 18 |-> pocao, 19 |-> agua, 20 |-> elekid, 21 |-> raio, 22 |-> raio, 23 |-> electabuzz, 24 |-> raio, 25 |-> elekid, 26 |-> raio, 27 |-> raio, 28 |-> electabuzz, 29 |-> raio, 30 |-> elekid, 31 |-> raio, 32 |-> raio, 33 |-> electivire, 34 |-> raio, 35 |-> elekid, 36 |-> raio, 37 |-> raio, 38 |-> pocao, 39 |-> raio});
+    POS(ii,ss) == (1 + (((ii) * (1 + 18 * (((ss) / 20) mod 2)) + ((ss) mod 20)) mod 20))

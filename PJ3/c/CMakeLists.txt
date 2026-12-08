@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.15)
+project(PokemonPJ3 C)
+add_executable(testar testar.c Arena_i.c)
+target_compile_features(testar PRIVATE c_std_99)
+enable_testing()
+add_test(NAME partida COMMAND testar)
